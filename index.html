@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>백용길 | AI 워크 스마트</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #F8FAFF;
+      color: #1F2937;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 2;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #2563EB;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-tagline {
+      font-size: 1.3rem;
+      color: #4B5563;
+      font-weight: 400;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+      stroke: #2563EB;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    /* ===== Profile Section ===== */
+    .profile {
+      padding: 80px 20px;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.15);
+      animation: scaleIn 0.8s ease-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .profile h2 {
+      font-size: 2rem;
+      color: #1F2937;
+      font-weight: 700;
+    }
+
+    .profile-position {
+      font-size: 1.1rem;
+      color: #2563EB;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .profile-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .badge {
+      background-color: #EFF6FF;
+      color: #2563EB;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1px solid #BFDBFE;
+      transition: all 0.3s ease;
+    }
+
+    .badge:hover {
+      background-color: #DBEAFE;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Value Section ===== */
+    .value {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%);
+    }
+
+    .value-content {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 50px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(37, 99, 235, 0.08);
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .value-content p {
+      font-size: 1.1rem;
+      color: #374151;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .value-highlight {
+      color: #2563EB;
+      font-weight: 700;
+    }
+
+    /* ===== Topics Section ===== */
+    .topics {
+      padding: 80px 20px;
+      background-color: #FFFFFF;
+    }
+
+    .topics-header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .topics-header h2 {
+      font-size: 2.2rem;
+      color: #1F2937;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .topics-header p {
+      font-size: 1rem;
+      color: #6B7280;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .topics-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+    }
+
+    .topic-card {
+      background: linear-gradient(135deg, #F8FAFF 0%, #EFF6FF 100%);
+      padding: 40px 30px;
+      border-radius: 16px;
+      border: 1px solid #DBEAFE;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      animation: fadeInUp 0.8s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .topic-card:nth-child(1) { animation-delay: 0.2s; }
+    .topic-card:nth-child(2) { animation-delay: 0.4s; }
+    .topic-card:nth-child(3) { animation-delay: 0.6s; }
+
+    .topic-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.15);
+      border-color: #2563EB;
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    }
+
+    .topic-icon {
+      width: 60px;
+      height: 60px;
+      background-color: #2563EB;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .topic-card:hover .topic-icon {
+      background-color: #1D4ED8;
+      transform: rotate(5deg) scale(1.05);
+    }
+
+    .topic-card h3 {
+      font-size: 1.4rem;
+      color: #1F2937;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .topic-card p {
+      font-size: 0.95rem;
+      color: #4B5563;
+      line-height: 1.7;
+    }
+
+    /* ===== CTA Section ===== */
+    .cta {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      text-align: center;
+    }
+
+    .cta-content {
+      max-width: 600px;
+      margin: 0 auto;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      color: white;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 40px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: white;
+      color: #2563EB;
+      padding: 16px 48px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .cta-button:active {
+      transform: translateY(-1px);
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background-color: rgba(37, 99, 235, 0.5);
+      transform: scale(0);
+      animation: rippleAnimation 0.6s ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnimation {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 40px 20px;
+      background-color: #1F2937;
+      color: #9CA3AF;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .footer a {
+      color: #60A5FA;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer a:hover {
+      color: #BFDBFE;
+    }
+
+    /* ===== Scroll Animation ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Mobile Responsive ===== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-tagline {
+        font-size: 1.1rem;
+      }
+
+      .profile {
+        padding: 60px 20px;
+      }
+
+      .profile h2 {
+        font-size: 1.6rem;
+      }
+
+      .value-content {
+        padding: 35px 20px;
+      }
+
+      .topics-header h2 {
+        font-size: 1.8rem;
+      }
+
+      .cta h2 {
+        font-size: 1.6rem;
+      }
+
+      .cta-button {
+        padding: 14px 40px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>백용길</h1>
+      <p class="hero-tagline">AI 활용이 막막한 직장인을 위한 실무 AI 협업 전문가</p>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12l7 7 7-7"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Profile Section -->
+  <section class="profile fade-in" id="profile">
+    <div class="profile-avatar">백</div>
+    <div>
+      <p class="profile-position">AI 워크 스마트 컨설턴트</p>
+      <h2>실무형 AI 전문가</h2>
+      <p style="color: #6B7280; margin-top: 10px; font-size: 1rem;">AI를 이용해 업무 생산성을 극대화하고<br>창의적인 일에 집중하는 즐거움을 제공합니다</p>
+    </div>
+    <div class="profile-badges">
+      <span class="badge">🤖 AI 활용</span>
+      <span class="badge">⚙️ 업무 자동화</span>
+      <span class="badge">📈 생산성 극대화</span>
+    </div>
+  </section>
+
+  <!-- Value Proposition Section -->
+  <section class="value fade-in" id="value">
+    <div class="value-content">
+      <p>
+        <span class="value-highlight">AI 활용이 막막한 직장인</span>에게 실무에 바로 적용 가능한 <span class="value-highlight">AI 협업 방법</span>을 통해, <br><br>
+        업무 생산성을 극대화하고<br>
+        창의적인 일에 집중하는 즐거움을 제공합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Topics Section -->
+  <section class="topics fade-in" id="topics">
+    <div class="topics-header">
+      <h2>제공하는 콘텐츠</h2>
+      <p>실전 AI 활용법과 성공 사례들을 배워보세요</p>
+    </div>
+    
+    <div class="topics-grid">
+      <div class="topic-card fade-in">
+        <div class="topic-icon">🚀</div>
+        <h3>AI 워크 스마트</h3>
+        <p>실전 AI 활용법과 성공 사례를 통해 직장에서 즉시 적용할 수 있는 AI 협업 방법론을 배웁니다.</p>
+      </div>
+
+      <div class="topic-card fade-in">
+        <div class="topic-icon">⚡</div>
+        <h3>AI 동료 만들기</h3>
+        <p>No-code/Low-code 도구를 활용한 업무 자동화로 반복적인 업무를 AI에게 맡기고 더 중요한 일에 집중합니다.</p>
+      </div>
+
+      <div class="topic-card fade-in">
+        <div class="topic-icon">📊</div>
+        <h3>AI로 데이터 인사이트 발견</h3>
+        <p>데이터 분석과 시각화를 통해 비즈니스 인사이트를 발견하고 데이터 기반 의사결정을 할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta fade-in" id="cta">
+    <div class="cta-content">
+      <h2>커피챗으로 함께 시작해보세요</h2>
+      <p>AI를 활용한 업무 개선에 대해 편하게 얘기나눠요</p>
+      <button class="cta-button" id="ctaButton" onclick="handleCTAClick(event)">
+        커피챗 신청하기
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 백용길 | AI 워크 스마트 컨설턴트</p>
+    <p style="margin-top: 10px; font-size: 0.85rem;">모든 권리 보유</p>
+  </footer>
+
+  <script>
+    // Scroll Animation
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(element => {
+      observer.observe(element);
+    });
+
+    // Ripple Effect on CTA Button
+    function handleCTAClick(e) {
+      const button = e.target;
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const ripple = document.createElement('span');
+      ripple.classList.add('ripple');
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      button.appendChild(ripple);
+
+      setTimeout(() => {
+        ripple.remove();
+      }, 600);
+
+      // Redirect to Google Form
+      window.location.href = 'https://forms.gle/qaMbDcDCo5yY6YkbA';
+    }
+
+    // Smooth scroll for scroll indicator
+    document.querySelector('.scroll-indicator')?.addEventListener('click', () => {
+      document.getElementById('profile').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Disable ripple animation if user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      const style = document.createElement('style');
+      style.textContent = `
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  </script>
+</body>
+</html>
